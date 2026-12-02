@@ -88,7 +88,9 @@ GaussVineMST = function(rmat, n, CFIbd=1.01, iprint=FALSE, iprint2=FALSE)
   # tree 1
   # initialize the first graph
   # mode=upper to match C code
-  g = graph.adjacency(rmat, mode="upper",weighted=TRUE,diag=FALSE)
+  # tiny weight for zero correlations so that all pairs are kept as edges
+  rmat1 = rmat; rmat1[rmat1==0] = 1e-200
+  g = graph.adjacency(rmat1, mode="upper",weighted=TRUE,diag=FALSE)
   E(g)$name = paste(get.edgelist(g)[,1],get.edgelist(g)[,2],sep = ",")
   for (ii in 1:ecount(g))
   {
