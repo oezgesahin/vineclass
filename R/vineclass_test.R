@@ -76,9 +76,12 @@ test_vineclass <- function(test_data, model_output, var_types) {
         dmar_test[[k]][,j] <- dkde1d(test_data[,j], fit_kde1d[[k]][[j]])
         na_indices <- is.na(dmar_test[[k]][, j])
         if (any(na_indices)) {
-          # Check if corresponding test data values are too high
-          high_values <- test_data[na_indices, j] > max(test_data[,j])
-          #dmar_test[[k]][na_indices, j] <- ifelse(high_values, 0.99999, 1e-5)
+          # Use the density at the closest end of the learning data, as in get_u_data_dens
+          train_data <- model_output$train_data
+          var_learn <- train_data[train_data[, ncol(train_data)] == k, j]
+          dmar_test[[k]][na_indices, j] <- ifelse(test_data[na_indices, j] > max(var_learn),
+                                                  dkde1d(max(var_learn), fit_kde1d[[k]][[j]]),
+                                                  dkde1d(min(var_learn), fit_kde1d[[k]][[j]]))
         }
 
       }
