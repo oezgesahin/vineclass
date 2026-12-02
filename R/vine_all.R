@@ -61,7 +61,7 @@ vine_all <- function(learn, vars, total_cl, dmar_learn, copfam, nCore, trunc_lvl
     chosen_cand <- vars
   }
   # Fit vine models with discrete handling
-  if (any(var_types == "d") && length(nvars) > 2) {
+  if (any(var_types == "d") && length(vars) > 2) {
     for (k in 1:total_cl) {
       input_df <- learn[[k]][which(learn[[k]][, cols] == k), vars]
       n1 <- nrow(input_df)
