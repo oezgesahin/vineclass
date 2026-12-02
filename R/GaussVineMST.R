@@ -191,7 +191,7 @@ GaussVineMST = function(rmat, n, CFIbd=1.01, iprint=FALSE, iprint2=FALSE)
       treeweight[itree] = sum(log(1-E(mst)$weight^2))
       sumtreewt = sumtreewt+treeweight[itree]
       Dt=n*(sumtreewt-logdet); nut=((d-itree)*(d-itree-1))/2
-      numer=max(0,Dt-nut); denom=max(numer,D0-nu0)
+      numer=max(0,Dt-nut); denom=max(numer+1e-5,D0-nu0)
       CFIv[itree]=1-numer/denom
       if(iprint) message("CFI ", itree,": ", Dt," ",nut," ",numer," ",denom," ", 1-numer/denom)
       # set selected edges to have lev[eid]=itree
