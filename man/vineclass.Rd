@@ -12,7 +12,8 @@ vineclass(
   nCore = NULL,
   trunc_lvl = Inf,
   var_types,
-  class_priors = NULL
+  class_priors = NULL,
+  selcrit = "aic"
 )
 }
 \arguments{
@@ -39,6 +40,10 @@ If missing or \code{NULL}, it is set to the minimum of the total number of class
 \item{class_priors}{Optional numeric vector of class prior probabilities. If
 omitted, priors are estimated from the class frequencies in the learning
 data.}
+
+\item{selcrit}{A character string specifying the criterion for pair copula family
+selection (e.g., "aic", "bic", "mbicv"). Use "mbicv" with \code{trunc_lvl = NA} to
+also select the truncation level. Default is "aic".}
 }
 \value{
 A list containing:

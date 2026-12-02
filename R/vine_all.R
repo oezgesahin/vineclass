@@ -16,6 +16,7 @@
 #'   \code{"d"} for discrete).
 #' @param class_priors A numeric vector of class prior probabilities with length
 #'   \code{total_cl}.
+#' @param selcrit A character string specifying the criterion for pair copula family selection.
 #'
 #' @return A list with the following components:
 #' \describe{
@@ -42,7 +43,7 @@
 #' @import rvinecopulib
 #' @importFrom parallel mclapply
 #' @noRd
-vine_all <- function(learn, vars, total_cl, dmar_learn, copfam, nCore, trunc_lvl, var_types, class_priors) {
+vine_all <- function(learn, vars, total_cl, dmar_learn, copfam, nCore, trunc_lvl, var_types, class_priors, selcrit) {
   cols <- ncol(learn[[1]])
   vine_mdl <- list()
   nvars <- length(var_types)
@@ -75,6 +76,7 @@ vine_all <- function(learn, vars, total_cl, dmar_learn, copfam, nCore, trunc_lvl
         structure = disc_vine[[k]],
         family_set = copfam,
         trunc_lvl = trunc_lvl,
+        selcrit = selcrit,
         var_types = var_types[vars]
       )
     }, mc.cores = nCore)
@@ -85,6 +87,7 @@ vine_all <- function(learn, vars, total_cl, dmar_learn, copfam, nCore, trunc_lvl
         presel = FALSE,
         family_set = copfam,
         trunc_lvl = trunc_lvl,
+        selcrit = selcrit,
         var_types = var_types[vars]
       )
     }, mc.cores = nCore)
