@@ -1,6 +1,6 @@
 Package: vineclass
 Title: Vine copula-based classifier
-Version: 1.0.0
+Version: 1.1.0
 Authors@R: 
     c(person(given ="Oezge",family = "Sahin", email = "O.Sahin@tudelft.nl", role = c("aut", "cre")),
     person(given ="Harry", family ="Joe", email = "harry@stat.ubc.ca", role = c("aut", "ctb")))

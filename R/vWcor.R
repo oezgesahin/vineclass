@@ -49,8 +49,9 @@ vWcor <- function(data, var_types) {
         # i is discrete, j is continuous
         rmat[i, j] <- rmat[j, i] <- polycor::polyserial(data[, j], data[, i])
       } else {
-        # both i and j are discrete
-        rmat[i, j] <- rmat[j, i] <- psych::polychoric(table(data[, i], data[, j]))$rho
+        # both i and j are discrete; capture.output hides the note polychoric prints for a table
+        utils::capture.output(rho_ij <- psych::polychoric(table(data[, i], data[, j]))$rho)
+        rmat[i, j] <- rmat[j, i] <- rho_ij
       }
     }
   }

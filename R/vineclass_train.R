@@ -22,6 +22,9 @@
 #' @param class_priors Optional numeric vector of class prior probabilities. If
 #'   omitted, priors are estimated from the class frequencies in the learning
 #'   data.
+#' @param selcrit A character string specifying the criterion for pair copula family
+#'   selection (e.g., "aic", "bic", "mbicv"). Use "mbicv" with \code{trunc_lvl = NA} to
+#'   also select the truncation level. Default is "aic".
 #'
 #' @return A list containing:
 #' \describe{
@@ -68,7 +71,8 @@ vineclass <- function(data,
                       nCore = NULL,
                       trunc_lvl = Inf,
                       var_types,
-                      class_priors = NULL)
+                      class_priors = NULL,
+                      selcrit = "aic")
 {
   # Validate 'data'
   if (!is.data.frame(data) && !is.matrix(data)) {
@@ -152,7 +156,8 @@ vineclass <- function(data,
     nCore = nCore,
     trunc_lvl = trunc_lvl,
     var_types = var_types,
-    class_priors = class_priors
+    class_priors = class_priors,
+    selcrit = selcrit
   )
   # Retrieve posterior probabilities for the learning data
   post_prob_learn <- vine_fit$post_prob_learn

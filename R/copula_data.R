@@ -151,9 +151,9 @@ get_u_data_dens <- function(learn, test = NULL, valid = NULL, total_cl, var_type
           u_vals <- truncate_u(pkde1d(dataset[, j], fit_kde1d[[k]][[j]]))
           densities <- dkde1d(dataset[, j], fit_kde1d[[k]][[j]])
           na_indices <- is.na(densities)
-          max_indx <- which.max(var_learn)
-          min_indx <- which.min(var_learn)
-          densities[na_indices] <- ifelse(dataset[na_indices, j] > max(var_learn), densities[max_indx], densities[min_indx])
+          densities[na_indices] <- ifelse(dataset[na_indices, j] > max(var_learn),
+                                          dkde1d(max(var_learn), fit_kde1d[[k]][[j]]),
+                                          dkde1d(min(var_learn), fit_kde1d[[k]][[j]]))
           list(u = u_vals, density = densities)
         }
 

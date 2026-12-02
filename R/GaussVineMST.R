@@ -88,8 +88,10 @@ GaussVineMST = function(rmat, n, CFIbd=1.01, iprint=FALSE, iprint2=FALSE)
   # tree 1
   # initialize the first graph
   # mode=upper to match C code
-  g = graph.adjacency(rmat, mode="upper",weighted=TRUE,diag=FALSE)
-  E(g)$name = paste(get.edgelist(g)[,1],get.edgelist(g)[,2],sep = ",")
+  # tiny weight for zero correlations so that all pairs are kept as edges
+  rmat1 = rmat; rmat1[rmat1==0] = 1e-200
+  g = graph_from_adjacency_matrix(rmat1, mode="upper",weighted=TRUE,diag=FALSE)
+  E(g)$name = paste(as_edgelist(g)[,1],as_edgelist(g)[,2],sep = ",")
   for (ii in 1:ecount(g))
   {
     nodes=get.edges(g,ii)
@@ -101,7 +103,7 @@ GaussVineMST = function(rmat, n, CFIbd=1.01, iprint=FALSE, iprint2=FALSE)
   vord[1]=1
   for(i in 2:(d-1)) { vord[i]=vord[i-1]+(d-i+1); }
 
-  mst = minimum.spanning.tree(g, weights=log(1-E(g)$weight^2))
+  mst = igraph::mst(g, weights=log(1-E(g)$weight^2))
   treeweight[1] = sum(log(1-E(mst)$weight^2))
   sumtreewt = sumtreewt+treeweight[1]
   Dt=n*(sumtreewt-logdet); nut=((d-1)*(d-2))/2
@@ -131,7 +133,7 @@ GaussVineMST = function(rmat, n, CFIbd=1.01, iprint=FALSE, iprint2=FALSE)
         message("\n*** setting up tree ", itree, " ***")
         message("*** ecount=", nres, "***")
       }
-      g = graph.full(nres) # all possible edges
+      g = make_full_graph(nres) # all possible edges
       V(g)$name = E(mst)$name
       if(itree>2) V(g)$iname = E(mst)$iname
       ii=0
@@ -185,13 +187,13 @@ GaussVineMST = function(rmat, n, CFIbd=1.01, iprint=FALSE, iprint2=FALSE)
         }
         E(g)[i]$todel = !ok
       }
-      g = delete.edges(g, E(g)[E(g)$todel])
+      g = delete_edges(g, E(g)[E(g)$todel])
       if(iprint2) { message("Graph after proximity check:"); print(g); }
-      mst = minimum.spanning.tree(g, weights=log(1-E(g)$weight^2))
+      mst = igraph::mst(g, weights=log(1-E(g)$weight^2))
       treeweight[itree] = sum(log(1-E(mst)$weight^2))
       sumtreewt = sumtreewt+treeweight[itree]
       Dt=n*(sumtreewt-logdet); nut=((d-itree)*(d-itree-1))/2
-      numer=max(0,Dt-nut); denom=max(numer,D0-nu0)
+      numer=max(0,Dt-nut); denom=max(numer+1e-5,D0-nu0)
       CFIv[itree]=1-numer/denom
       if(iprint) message("CFI ", itree,": ", Dt," ",nut," ",numer," ",denom," ", 1-numer/denom)
       # set selected edges to have lev[eid]=itree
